@@ -1,10 +1,10 @@
 import React, { useCallback, useEffect } from 'react';
 import { getWeights } from 'services';
-import { WeightTable } from './Table';
 import styles from './body_weight.module.css';
 import { setWeights, useStateValue } from 'state';
 import { WeightChart } from "components/BodyWeight/WeightChart";
 import { Box } from "@mui/material";
+import { WeightTable } from "components/BodyWeight/Table";
 
 export const BodyWeight = () => {
     const [state, dispatch] = useStateValue();
