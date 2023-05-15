@@ -11,6 +11,7 @@ export class WorkoutSetting {
 
     constructor(
         public id: number,
+        public date: Date,
         public baseId: number,
         public repetitionUnit: number,
         public reps: number,
@@ -38,6 +39,7 @@ export class SettingAdapter implements Adapter<WorkoutSetting> {
     fromJson(item: any) {
         return new WorkoutSetting(
             item.id,
+            new Date(item.date),
             item.exercise_base,
             item.repetition_unit,
             item.reps,
