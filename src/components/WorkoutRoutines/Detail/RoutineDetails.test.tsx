@@ -1,5 +1,5 @@
 import React from 'react';
-import { act, render, screen } from '@testing-library/react';
+import { render, screen } from '@testing-library/react';
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { MemoryRouter, Route, Routes } from "react-router";
 import { useRoutineDetailQuery } from "components/WorkoutRoutines/queries";
@@ -21,21 +21,21 @@ describe("Test the RoutineDetail component", () => {
         }));
     });
 
-    test('renders all routines', async () => {
+    test('renders a specific routine', async () => {
 
         // Act
         render(
             <QueryClientProvider client={queryClient}>
-                <MemoryRouter initialEntries={['/log/101']}>
+                <MemoryRouter initialEntries={['/routine/101']}>
                     <Routes>
-                        <Route path="log/:routineId" element={<RoutineDetails />} />
+                        <Route path="routine/:routineId" element={<RoutineDetails />} />
                     </Routes>
                 </MemoryRouter>
             </QueryClientProvider>
         );
-        await act(async () => {
-            await new Promise((r) => setTimeout(r, 200));
-        });
+        //await act(async () => {
+        //    await new Promise((r) => setTimeout(r, 20));
+        //});
 
         // Assert
         expect(useRoutineDetailQuery).toHaveBeenCalledWith(101);
