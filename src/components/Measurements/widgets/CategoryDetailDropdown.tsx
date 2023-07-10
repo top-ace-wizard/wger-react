@@ -4,7 +4,7 @@ import React from "react";
 import { Button, Menu, MenuItem } from "@mui/material";
 import SettingsIcon from '@mui/icons-material/Settings';
 import { WgerModal } from "components/Core/Modals/WgerModal";
-import { CategoryForm } from "components/Measurements/Screens/CategoryForm";
+import { CategoryForm } from "components/Measurements/widgets/CategoryForm";
 import { DeleteConfirmationModal } from "components/Core/Modals/DeleteConfirmationModal";
 import { useDeleteMeasurementCategoryQuery } from "components/Measurements/queries";
 import { useNavigate } from "react-router-dom";
