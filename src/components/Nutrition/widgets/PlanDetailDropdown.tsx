@@ -51,34 +51,32 @@ export const PlanDetailDropdown = (props: { plan: NutritionalPlan }) => {
     const handleCloseDeleteModal = () => setOpenDeleteModal(false);
 
 
-    return (
-        <div>
-            <Button onClick={handleClick}>
-                <SettingsIcon />
-            </Button>
-            <Menu
-                anchorEl={anchorEl}
-                open={open}
-                onClose={handleClose}
-                MenuListProps={{
-                    'aria-labelledby': 'basic-button',
-                }}
-            >
-                <MenuItem onClick={handleEdit}>{t("edit")}</MenuItem>
-                <MenuItem onClick={handleDelete}>{t("delete")}</MenuItem>
-            </Menu>
+    return <>
+        <Button onClick={handleClick}>
+            <SettingsIcon />
+        </Button>
+        <Menu
+            anchorEl={anchorEl}
+            open={open}
+            onClose={handleClose}
+            MenuListProps={{
+                'aria-labelledby': 'basic-button',
+            }}
+        >
+            <MenuItem onClick={handleEdit}>{t("edit")}</MenuItem>
+            <MenuItem onClick={handleDelete}>{t("delete")}</MenuItem>
+        </Menu>
 
-            <WgerModal title={t('edit')} isOpen={openEditModal} closeFn={handleCloseEditModal}>
-                <PlanForm plan={props.plan} closeFn={handleCloseEditModal} />
-            </WgerModal>
+        <WgerModal title={t('edit')} isOpen={openEditModal} closeFn={handleCloseEditModal}>
+            <PlanForm plan={props.plan} closeFn={handleCloseEditModal} />
+        </WgerModal>
 
-            <DeleteConfirmationModal
-                title={t('deleteConfirmation', { name: props.plan.description })}
-                message={t('measurements.deleteInfo')}
-                isOpen={openDeleteModal}
-                closeFn={handleCloseDeleteModal}
-                deleteFn={performDelete}
-            />
-        </div>
-    );
+        <DeleteConfirmationModal
+            title={t('deleteConfirmation', { name: props.plan.description })}
+            message={t('measurements.deleteInfo')}
+            isOpen={openDeleteModal}
+            closeFn={handleCloseDeleteModal}
+            deleteFn={performDelete}
+        />
+    </>;
 };
