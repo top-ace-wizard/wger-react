@@ -1,6 +1,6 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { addMeal, AddMealParams, deleteMeal, editMeal, EditMealParams } from "services/meal";
-import { QUERY_NUTRITIONAL_PLAN } from "utils/consts";
+import { QueryKey } from "utils/consts";
 
 export const useAddMealQuery = (planId: number) => {
     const queryClient = useQueryClient();
@@ -8,7 +8,7 @@ export const useAddMealQuery = (planId: number) => {
     return useMutation({
         mutationFn: (data: AddMealParams) => addMeal(data),
         onSuccess: () => {
-            queryClient.invalidateQueries([QUERY_NUTRITIONAL_PLAN, planId]);
+            queryClient.invalidateQueries([QueryKey.NUTRITIONAL_PLAN, planId]);
         }
     });
 };
@@ -18,7 +18,7 @@ export const useDeleteMealQuery = (planId: number) => {
     return useMutation({
         mutationFn: (id: number) => deleteMeal(id),
         onSuccess: () => {
-            queryClient.invalidateQueries([QUERY_NUTRITIONAL_PLAN, planId]);
+            queryClient.invalidateQueries([QueryKey.NUTRITIONAL_PLAN, planId]);
         }
     });
 };
@@ -28,7 +28,7 @@ export const useEditMealQuery = (planId: number) => {
     return useMutation({
         mutationFn: (data: EditMealParams) => editMeal(data),
         onSuccess: () => {
-            queryClient.invalidateQueries([QUERY_NUTRITIONAL_PLAN, planId]);
+            queryClient.invalidateQueries([QueryKey.NUTRITIONAL_PLAN, planId]);
         }
     });
 };
