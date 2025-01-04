@@ -1,4 +1,4 @@
-import { Box, Stack, Typography } from "@mui/material";
+import { Box, Chip, Stack, Typography } from "@mui/material";
 import Grid from "@mui/material/Grid2";
 import { WgerContainerRightSidebar } from "components/Core/Widgets/Container";
 import { RenderLoadingQuery } from "components/Core/Widgets/RenderLoadingQuery";
@@ -18,20 +18,17 @@ export const RoutineDetail = () => {
 
     const routine = routineQuery.data;
 
-    const durationDays = routine?.duration.days;
-    const durationWeeks = routine?.duration.weeks;
-
     return <RenderLoadingQuery
         query={routineQuery}
         child={routineQuery.isSuccess
             && <WgerContainerRightSidebar
                 title={routine!.name}
-                optionsMenu={<RoutineDetailDropdown routine={routineQuery.data!} />}
+                subTitle={`${routine!.start.toLocaleDateString()} - ${routine!.end.toLocaleDateString()} (${routine!.durationText})`}
+                optionsMenu={<>{routine!.isTemplate &&
+                    <Chip label={t('routines.template')} size="small" />}<RoutineDetailDropdown
+                    routine={routineQuery.data!} /></>}
                 mainContent={
                     <Stack spacing={2}>
-                        <Typography variant={"subtitle1"}>
-                            {routine!.start.toLocaleDateString()} - {routine!.end.toLocaleDateString()} ({routine!.durationText})
-                        </Typography>
 
                         {routine!.description !== ''
                             && <Typography variant={"body2"} sx={{ whiteSpace: 'pre-line' }}>
