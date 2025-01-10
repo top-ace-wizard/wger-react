@@ -1,5 +1,5 @@
 import { QueryClientProvider } from "@tanstack/react-query";
-import { act, render, screen } from '@testing-library/react';
+import { render, screen, waitFor } from '@testing-library/react';
 import { TemplateDetail } from "components/WorkoutRoutines/Detail/TemplateDetail";
 import React from "react";
 import { MemoryRouter, Route, Routes } from "react-router";
@@ -29,13 +29,11 @@ describe("Smoke tests the TemplateDetail component", () => {
                 </MemoryRouter>
             </QueryClientProvider>
         );
-        await act(async () => {
-            await new Promise((r) => setTimeout(r, 20));
-        });
 
         // Assert
-        screen.logTestingPlaygroundURL();
-        expect(getRoutine).toHaveBeenCalledTimes(1);
+        await waitFor(() => {
+            expect(getRoutine).toHaveBeenCalledTimes(1);
+        });
         expect(screen.getByText('Test routine 1')).toBeInTheDocument();
         expect(screen.getByText('Full body routine')).toBeInTheDocument();
         expect(screen.getByText('routines.template')).toBeInTheDocument();
