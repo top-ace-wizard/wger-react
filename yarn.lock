@@ -8025,12 +8025,12 @@ __metadata:
   languageName: node
   linkType: hard
 
-"react-simple-wysiwyg@npm:^3.2.0":
-  version: 3.2.2
-  resolution: "react-simple-wysiwyg@npm:3.2.2"
+"react-simple-wysiwyg@npm:^3.4.0":
+  version: 3.4.0
+  resolution: "react-simple-wysiwyg@npm:3.4.0"
   peerDependencies:
     react: ">=16.8"
-  checksum: 10c0/6fd9c94971c52a54dc4439945443ec0f4cb1401962eaee368f6fbc2cdb016c00f0d5a49f3de5cf6d9fe20c37efccd243c90e16fdf1009ea358015c4bda15858b
+  checksum: 10c0/e584e4ac8a0ac8f8b9894ea8aef157b14827ff12ac60107b79eba26e243742d87202fb59da50edab4018488cb3866d25493286ffaddbbeec9323513dfb1da845
   languageName: node
   linkType: hard
 
@@ -10144,7 +10144,7 @@ __metadata:
     react-i18next: "npm:^15.5.3"
     react-responsive: "npm:^10.0.0"
     react-router-dom: "npm:^7.6.1"
-    react-simple-wysiwyg: "npm:^3.2.0"
+    react-simple-wysiwyg: "npm:^3.4.0"
     recharts: "npm:^2.15.3"
     slug: "npm:^9.1.0"
     ts-jest: "npm:^29.3.2"
